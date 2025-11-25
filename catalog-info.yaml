@@ -1,0 +1,13 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: app
+  description: aem poc
+  annotations:
+    backstage.io/techdocs-ref: dir:apps/app
+spec:
+  type: website
+  owner: group:plataforma-front-admins
+  lifecycle: experimental
+  system: sdm-frontend-platform

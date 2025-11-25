@@ -1,0 +1,292 @@
+{
+  "name": "app",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/app/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@okode/nx-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/app/browser",
+        "index": "apps/app/src/index.html",
+        "browser": "apps/app/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/app/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": ["apps/app/src/favicon.ico", "apps/app/src/assets"],
+        "styles": ["apps/app/src/styles.scss"],
+        "scripts": [],
+        "allowedCommonJsDependencies": ["compression"],
+        "server": "apps/app/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/app/server.ts"
+        }
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all",
+          "sourceMap": {
+            "hidden": true
+          },
+          "budgets": [
+            {
+              "type": "bundle",
+              "name": "vendor",
+              "maximumWarning": "500kb",
+              "maximumError": "800kb"
+            },
+            {
+              "type": "initial",
+              "maximumWarning": "600kb",
+              "maximumError": "900kb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "15kb",
+              "maximumError": "20kb"
+            }
+          ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@okode/nx-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "app:build:production"
+        },
+        "development": {
+          "buildTarget": "app:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "host": "0.0.0.0"
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "app:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/app/jest.config.ts"
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "options": {
+        "spa": true
+      },
+      "configurations": {
+        "default": {
+          "buildTarget": "app:build",
+          "staticFilePath": "dist/apps/app/browser/browser"
+        },
+        "dev": {
+          "buildTarget": "app:build-with-env:dev"
+        },
+        "pre": {
+          "buildTarget": "app:build-with-env:pre"
+        },
+        "pro": {
+          "buildTarget": "app:build-with-env:pro"
+        }
+      },
+      "defaultConfiguration": "default"
+    },
+    "optimize-assets": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx --yes @funboxteam/optimizt apps/app/src/assets"
+      }
+    },
+    "build-with-env": {
+      "executor": "@okode/nx-angular:build-with-env",
+      "options": {
+        "buildTarget": "app:build",
+        "outputPath": "dist/build-with-env/app"
+      },
+      "configurations": {
+        "dev": {
+          "environmentKey": "dev"
+        },
+        "pre": {
+          "environmentKey": "pre"
+        },
+        "pro": {
+          "environmentKey": "pro"
+        }
+      },
+      "defaultConfiguration": "dev"
+    },
+    "assemble-spa": {
+      "executor": "@okode/nx-angular:assemble-spa",
+      "options": {
+        "buildTarget": "app:build:production",
+        "artifactName": "app-$WORKSPACE_VERSION",
+        "excludeSourceMaps": false
+      },
+      "configurations": {
+        "production": {
+          "excludeSourceMaps": true
+        }
+      }
+    },
+    "upload-spa": {
+      "executor": "@okode/nx-nexus:upload",
+      "options": {
+        "nexusRepository": "static-sites",
+        "filePath": "dist/artifacts/app/app-$WORKSPACE_VERSION.zip",
+        "nexusRepositoryPath": "app/$WORKSPACE_VERSION",
+        "nexusUser": "$NEXUS_USER",
+        "nexusPassword": "$NEXUS_PASSWORD"
+      },
+      "configurations": {
+        "production": {
+          "filePath": "dist/artifacts/app/app-$WORKSPACE_VERSION-production.zip"
+        }
+      }
+    },
+    "release-spa": {
+      "dependsOn": ["assemble-spa"],
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["nx run app:upload-spa"],
+        "parallel": false
+      },
+      "configurations": {
+        "production": {
+          "commands": ["nx run app:upload-spa:production"]
+        }
+      }
+    },
+    "release-web": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["nx run app:release-ssr:production"],
+        "parallel": false
+      }
+    },
+    "assemble-source-maps": {
+      "executor": "@okode/nx-tools:zip",
+      "options": {
+        "filePath": "dist/apps/app/browser",
+        "zipName": "app-$WORKSPACE_VERSION-source-maps",
+        "includeFiles": "*.map"
+      }
+    },
+    "upload-source-maps": {
+      "executor": "@okode/nx-nexus:upload",
+      "options": {
+        "nexusRepository": "static-sites",
+        "filePath": "dist/artifacts/app/app-$WORKSPACE_VERSION-source-maps.zip",
+        "nexusRepositoryPath": "app/$WORKSPACE_VERSION",
+        "nexusUser": "$NEXUS_USER",
+        "nexusPassword": "$NEXUS_PASSWORD"
+      }
+    },
+    "release-source-maps": {
+      "dependsOn": ["assemble-source-maps"],
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["nx run app:upload-source-maps"],
+        "parallel": false
+      }
+    },
+    "bundle-analyzer": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run app:build:production --statsJson && npx --yes esbuild-visualizer --metadata dist/apps/app/browser/stats.json --filename dist/apps/app/browser/stats.html --open true"
+      }
+    },
+    "storybook": {
+      "executor": "@storybook/angular:start-storybook",
+      "options": {
+        "port": 4400,
+        "configDir": "apps/app/.storybook",
+        "browserTarget": "app:build-storybook",
+        "compodoc": true,
+        "styles": ["apps/app/src/styles.scss"],
+        "compodocArgs": ["-e", "json", "-d", "apps/app"]
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      }
+    },
+    "build-storybook": {
+      "executor": "@storybook/angular:build-storybook",
+      "outputs": ["{options.outputDir}"],
+      "options": {
+        "outputDir": "dist/storybook/app",
+        "configDir": "apps/app/.storybook",
+        "browserTarget": "app:build-storybook",
+        "compodoc": true,
+        "styles": ["apps/app/src/styles.scss"],
+        "compodocArgs": ["-e", "json", "-d", "apps/app"]
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      }
+    },
+    "test-storybook": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "test-storybook -c apps/app/.storybook --url=http://localhost:4400"
+      }
+    },
+    "server-run": {
+      "dependsOn": ["build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node dist/apps/app/server/server.mjs"
+      }
+    },
+    "assemble-ssr": {
+      "dependsOn": ["build"],
+      "executor": "@nx-tools/nx-container:build",
+      "options": {
+        "engine": "docker",
+        "tags": ["app:$WORKSPACE_VERSION"],
+        "push": false
+      }
+    },
+    "upload-ssr": {
+      "executor": "@okode/nx-docker:push",
+      "options": {
+        "imageName": "app:$WORKSPACE_VERSION",
+        "username": "$HARBOR_USER",
+        "password": "$HARBOR_PASSWORD",
+        "registry": "$HARBOR_DOCKER_REGISTRY/fronts"
+      }
+    },
+    "release-ssr": {
+      "dependsOn": ["assemble-ssr"],
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["nx run app:upload-ssr"],
+        "parallel": false
+      }
+    }
+  }
+}

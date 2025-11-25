@@ -1,0 +1,7 @@
+---
+site_name: app
+docs_dir: docs
+nav:
+  - Introducción: index.md
+plugins:
+  - techdocs-core

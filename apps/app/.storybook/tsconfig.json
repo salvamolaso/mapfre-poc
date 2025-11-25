@@ -1,0 +1,25 @@
+// "include" all stories you want to include in the storybook of this project and its related components
+// Example:
+// "../../../libs/YOUR_LIB/*.stories.mdx"
+// "../../../libs/YOUR_LIB/*.stories.ts"
+// "../../../libs/YOUR_LIB/*.component.ts"
+
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "emitDecoratorMetadata": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "exclude": ["../**/*.spec.ts"],
+  "include": [
+    "../src/**/*.stories.ts",
+    "../src/**/*.stories.js",
+    "../src/**/*.stories.jsx",
+    "../src/**/*.stories.tsx",
+    "../src/**/*.stories.mdx",
+    "*.js",
+    "*.ts",
+    "../src/**/*.component.ts"
+  ]
+}

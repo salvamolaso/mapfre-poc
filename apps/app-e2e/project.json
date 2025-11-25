@@ -1,0 +1,31 @@
+{
+  "name": "app-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/app-e2e/src",
+  "tags": [],
+  "implicitDependencies": ["app"],
+  "targets": {
+    "e2e": {
+      "executor": "@nx/cypress:cypress",
+      "options": {
+        "cypressConfig": "apps/app-e2e/cypress.config.ts",
+        "testingType": "e2e",
+        "devServerTarget": "app:serve-static:dev"
+      },
+      "configurations": {
+        "ci": {
+          "record": false
+        },
+        "record-backend": {
+          "env": {
+            "REPLAY_RECORD_REQUESTS": "1"
+          }
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

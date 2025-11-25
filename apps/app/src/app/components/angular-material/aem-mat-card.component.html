@@ -1,0 +1,70 @@
+<mat-card
+  appearance="outlined"
+  [attr.data-aue-resource]="'urn:aemconnection:' + (_path || '') + '/jcr:content/data/master'"
+  data-aue-type="reference"
+  data-aue-label="Cards"
+  class="example-card add-container-item__card">
+  <mat-card-header>
+    <img mat-card-avatar
+      *ngIf="avatar && getImageUrl(avatar)"
+      data-aue-prop="avatar"
+      data-aue-type="media"
+      data-aue-label="avatar"
+      [src]="getImageUrl(avatar)"
+      [alt]="title || ''"/>
+    <mat-card-title
+      *ngIf="title"
+      data-aue-prop="title"
+      data-aue-type="text"
+      data-aue-label="title"
+      [attr.data-aue-value]="title">
+      {{ title }}
+    </mat-card-title>
+    <mat-card-subtitle
+      *ngIf="subtitle"
+      data-aue-prop="subtitle"
+      data-aue-type="text"
+      data-aue-label="subtitle"
+      [attr.data-aue-value]="subtitle">
+      {{ subtitle }}
+    </mat-card-subtitle>
+  </mat-card-header>
+  <img mat-card-image
+    *ngIf="image && getImageUrl(image)"
+    data-aue-prop="image"
+    data-aue-type="media"
+    data-aue-label="image"
+    [src]="getImageUrl(image)"
+    [alt]="title || ''"/>
+  <mat-card-content
+    *ngIf="description"
+    data-aue-prop="description"
+    data-aue-type="text"
+    data-aue-label="description"
+    [attr.data-aue-value]="isRichText() ? (description | json) : description"
+    [innerHTML]="isRichText() ? getDescriptionHtml() : null">
+    <p *ngIf="!isRichText()">
+      {{ description }}
+    </p>
+  </mat-card-content>
+  <mat-card-actions *ngIf="firstButtonLabel || secondButtonLabel">
+    <button
+      *ngIf="firstButtonLabel"
+      matButton="filled"
+      data-aue-prop="firstButtonLabel"
+      data-aue-type="text"
+      data-aue-label="Button Label 1"
+      [attr.data-aue-value]="firstButtonLabel">
+      {{ firstButtonLabel }}
+    </button>
+    <button
+      *ngIf="secondButtonLabel"
+      matButton
+      data-aue-prop="secondButtonLabel"
+      data-aue-type="text"
+      data-aue-label="Button Label 2"
+      [attr.data-aue-value]="secondButtonLabel">
+      {{ secondButtonLabel }}
+    </button>
+  </mat-card-actions>
+</mat-card>

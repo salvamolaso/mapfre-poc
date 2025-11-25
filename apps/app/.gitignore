@@ -1,0 +1,5 @@
+
+# storybook files (nx-angular setup storybook)
+storybook-static/
+documentation.json
+build-storybook.log

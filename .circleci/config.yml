@@ -1,0 +1,127 @@
+version: 2.1
+owner: sdm
+
+parameters:
+  deploy:
+    type: enum
+    default: 'app'
+    enum: ['app']
+  project:
+    type: string
+    default: ''
+  tag:
+    type: string
+    default: ''
+  e2e_application_url:
+    type: string
+    default: ''
+  e2e_tags:
+    type: string
+    default: ''
+
+shared: &shared
+  context: org-global-plataforma
+  pre-steps:
+  post-steps:
+    - plataforma/slack-notify:
+
+tags: &tags
+  context: org-global-plataforma
+  filters:
+    branches:
+      ignore:
+        - /.*/
+    tags:
+      only:
+        - /.*/
+
+orbs:
+  plataforma: mapfresaluddigital/common@1
+
+workflows:
+  e2e:
+    when:
+      and:
+        - not:
+            equal: [<< pipeline.parameters.e2e_application_url >>, '']
+    jobs:
+      - plataforma/remote-e2e:
+          <<: *shared
+          name: remote-e2e
+          tag: << pipeline.parameters.tag >>
+          project: << pipeline.parameters.project >>
+          application_url: << pipeline.parameters.e2e_application_url >>
+          e2e_tags: << pipeline.parameters.e2e_tags >>
+
+  deploy-app:
+    when:
+      and:
+        - equal: [<< pipeline.parameters.deploy >>, 'app']
+        - not:
+            equal: [<< pipeline.parameters.project >>, '']
+        - not:
+            equal: [<< pipeline.parameters.tag >>, '']
+    jobs:
+      - plataforma/release-android-dist:
+          <<: *shared
+          name: release-android-dist
+          project: << pipeline.parameters.project >>
+          tag: << pipeline.parameters.tag >>
+      - plataforma/release-ios-dist:
+          <<: *shared
+          name: release-ios-dist
+          project: << pipeline.parameters.project >>
+          tag: << pipeline.parameters.tag >>
+
+  release:
+    # https://discuss.circleci.com/t/cant-trigger-workflow-on-git-tag-push-using-when-condition/43252/4
+    jobs:
+      - plataforma/test:
+          <<: *tags
+          <<: *shared
+          name: test
+      - plataforma/e2e:
+          <<: *tags
+          <<: *shared
+          name: e2e
+          run-command: npx nx run workspace:ci-e2e --base=$NX_BASE --head=$NX_HEAD
+      - plataforma/release-storybook:
+          <<: *tags
+          <<: *shared
+          name: release-storybook
+          requires:
+            - test
+      - plataforma/release-web:
+          <<: *tags
+          <<: *shared
+          name: release-web
+          requires:
+            - test
+
+  main-build:
+    when:
+      and:
+        - equal: [<< pipeline.parameters.tag >>, '']
+        - equal: [main, << pipeline.git.branch >>]
+    jobs:
+      - plataforma/test:
+          <<: *shared
+          name: test
+      - plataforma/lint:
+          <<: *shared
+          name: lint
+
+  default:
+    when:
+      and:
+        - equal: [<< pipeline.parameters.e2e_application_url >>, '']
+        - equal: [<< pipeline.parameters.tag >>, '']
+        - not:
+            equal: [main, << pipeline.git.branch >>]
+    jobs:
+      - plataforma/test:
+          <<: *shared
+          name: test
+      - plataforma/lint:
+          <<: *shared
+          name: lint

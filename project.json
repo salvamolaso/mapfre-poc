@@ -1,0 +1,103 @@
+{
+  "name": "workspace",
+  "$schema": "node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "ci-lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx affected --base={args.base} --head={args.head} --target=lint --configuration ci"
+      }
+    },
+    "ci-test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx affected --base={args.base} --head={args.head} --target=test --configuration ci --coverageReporters lcov"
+      }
+    },
+    "ci-lighthouse-check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx affected --base={args.base} --head={args.head} --target=lighthouse-ci-check"
+      }
+    },
+    "ci-e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx affected --base={args.base} --head={args.head} --target=e2e --configuration ci --parallel 1"
+      }
+    },
+    "ci-e2e-percy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx affected --base={args.base} --head={args.head} --target=e2e-percy --env.grepTags=@visual --parallel 1"
+      }
+    },
+    "ci-sonar": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx affected --base={args.base} --head={args.head} --target=sonar --parallel 1"
+      }
+    },
+    "ci-storybook-check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx affected --base={args.base} --head={args.head} --target=build-storybook"
+      }
+    },
+    "ci-release-storybook": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run-many --target=storybook-publish"
+      }
+    },
+    "ci-release-web": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx run-many --target release-web --configuration production",
+          "nx run-many --target release-source-maps --configuration production"
+        ],
+        "parallel": false
+      }
+    },
+    "ci-release-lib": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx run-many --target release-lib --configuration production"
+        ],
+        "parallel": false
+      }
+    },
+    "ci-release-sentry": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run-many --target sentry-release --parallel 1"
+      }
+    },
+    "ci-release-android": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx run-many --target release-android --configuration production"
+        ],
+        "parallel": false
+      }
+    },
+    "ci-release-ios": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx run-many --target release-ios --configuration production"
+        ],
+        "parallel": false
+      }
+    },
+    "release": {
+      "executor": "@okode/nx-version:release",
+      "options": {
+        "changelogPreset": "angular"
+      }
+    }
+  }
+}

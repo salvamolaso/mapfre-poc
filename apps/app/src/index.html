@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>app</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Código Adobe - Universal Editor -->
+    <script src="https://universal-editor-service.adobe.io/cors.js" defer></script>
+
+    <meta name="urn:adobe:aue:config:service" content="https://localhost:8000" />
+    <meta name="urn:adobe:aue:system:aemconnection" content="aem:https://localhost:8443" />
+
+    <script type="application/vnd.adobe.aue.component+json">
+      {
+        "groups": [
+          {
+            "title": "Content Fragments",
+            "id": "content-fragments",
+            "components": [
+              {
+                "title": "Person",
+                "id": "person",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "person",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/person",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "person",
+                      "template": {
+                        "fullName": "New Person",
+                        "biographyText": "This is biography of new person"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Upper Container",
+                "id": "upper-container",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "upper-container",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/upper-container",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "upper container",
+                      "template": {
+                        "addComponents": []
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "title": "Creativities",
+            "id": "creativities",
+            "components": [
+              {
+                "title": "Title",
+                "id": "title",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "title",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/title",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "title",
+                      "template": {
+                        "title": "New Title"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Image",
+                "id": "image",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "image",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/image",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "image",
+                      "template": {
+                        "image": "New Image"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Text",
+                "id": "text",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "text",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/text",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "text",
+                      "template": {
+                        "text": "New Text"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Card",
+                "id": "card",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "card",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/card",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "card",
+                      "template": {
+                        "title": "New Card",
+                        "subtitle": "Card Subtitle",
+                        "description": "<p>Card description</p>"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "List",
+                "id": "list",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "list",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/list",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "list",
+                      "template": {
+                        "listItemsTitle": ["List Item Title 1", "List Item Title 2", "List Item Title 3"],
+                        "listItemsLine": ["List Item Line 1", "List Item Line 2", "List Item Line 3"]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Button",
+                "id": "button",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "button",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/button",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "button",
+                      "template": {
+                        "buttonLabel": "New Button"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "Tabs",
+                "id": "tabs",
+                "plugins": {
+                  "aem": {
+                    "cf": {
+                      "name": "tabs",
+                      "cfModel": "/conf/my-project/settings/dam/cfm/models/tabs",
+                      "cfFolder": "/content/dam/my-project/en",
+                      "title": "tabs",
+                      "template": {
+                        "tabsLabel": ["Tab 1", "Tab 2", "Tab 3"]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script type="application/vnd.adobe.aue.filter+json">
+      [
+        {
+          "id": "container-id-1",
+          "components": ["person"]
+        },
+        {
+          "id": "container-id-2",
+          "components": ["text", "title", "image", "card", "list", "button", "tabs"]
+        }
+      ]
+    </script>
+    <!-- Fin Código Adobe - Universal Editor -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  </head>
+  <body class="mat-typography">
+    <app-root></app-root>
+  </body>
+</html>

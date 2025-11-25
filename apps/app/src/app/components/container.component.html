@@ -1,0 +1,98 @@
+<div class="aem-container"
+  [attr.data-aue-resource]="'urn:aemconnection:' + containerPath + '/jcr:content/data/master'"
+  data-aue-type="container"
+  [attr.data-aue-label]="label"
+  [attr.data-aue-prop]="propertyName">
+  <div *ngFor="let creativity of creativities; let i = index" class="aem-component">
+
+    <!-- Card Angular Material -->
+    <!-- CardModel -->
+    <aem-mat-card
+      *ngIf="creativity.__typename === 'CardModel'"
+      [title]="creativity.title"
+      [subtitle]="creativity.subtitle"
+      [description]="creativity.description"
+      [image]="creativity.image"
+      [avatar]="creativity.avatar"
+      [_path]="creativity._path"
+      [firstButtonLabel]="creativity.firstButtonLabel"
+      [secondButtonLabel]="creativity.secondButtonLabel">
+    </aem-mat-card>
+
+    <!-- Tabs Angular Material -->
+    <!-- TabsModel -->
+    <mat-tab-group
+      *ngIf="creativity.__typename === 'TabsModel' && creativity.tabsLabel && creativity.tabsLabel.length > 0"
+      [attr.data-aue-resource]="'urn:aemconnection:' + creativity._path + '/jcr:content/data/master'"
+      data-aue-type="reference"
+      data-aue-label="Tabs">
+      <mat-tab *ngFor="let tabLabel of creativity.tabsLabel; let tabIndex = index" [label]="creativity.tabsLabel[tabIndex]">
+        <container-aem
+          *ngIf="creativity.containers && creativity.containers[tabIndex]"
+          [component_path]="creativity.containers[tabIndex]._path">
+      </container-aem>
+      </mat-tab>
+    </mat-tab-group>
+
+    <!-- List Angular Material -->
+    <!-- ListModel -->
+    <mat-list
+      *ngIf="creativity.__typename === 'ListModel'"
+      [attr.data-aue-resource]="'urn:aemconnection:' + creativity._path + '/jcr:content/data/master'"
+      data-aue-type="reference"
+      data-aue-label="List">
+      <mat-list-item *ngFor="let listItemTitle of creativity.listItemsTitle; let listItemTitleIndex = index">
+        <span matListItemTitle
+          data-aue-prop="listItemTitle"
+          data-aue-type="text"
+          data-aue-label="List Item Title">
+          {{ listItemTitle }}
+        </span>
+        <span *ngIf="creativity.listItemsLine && creativity.listItemsLine[listItemTitleIndex]"
+          matListItemLine>{{ creativity.listItemsLine[listItemTitleIndex] }}</span>
+      </mat-list-item>
+    </mat-list>
+
+    <!-- Button Angular Material -->
+    <!-- ButtonModel -->
+    <button
+      *ngIf="creativity.__typename === 'ButtonModel'"
+      [attr.data-aue-resource]="'urn:aemconnection:' + creativity._path + '/jcr:content/data/master'"
+      data-aue-type="reference"
+      data-aue-label="Button">
+      <mat-icon *ngIf="creativity.buttonIcon"
+        data-aue-type="text"
+        data-aue-label="Button Icon">
+        {{ creativity.buttonIcon }}
+      </mat-icon>
+      {{ creativity.buttonLabel }}
+    </button>
+
+    <h1
+      *ngIf="creativity.__typename === 'TitleModel'"
+      data-aue-prop="title"
+      data-aue-type="text"
+      data-aue-label="title"
+      [attr.data-aue-value]="creativity.title">
+      {{ creativity.title }}
+    </h1>
+
+    <p
+      *ngIf="creativity.__typename === 'TextModel'"
+      data-aue-prop="text"
+      data-aue-type="text"
+      data-aue-label="text"
+      [attr.data-aue-value]="creativity.text">
+      {{ creativity.text }}
+    </p>
+
+    <img
+      *ngIf="creativity.__typename === 'ImageModel'"
+      data-aue-prop="image"
+      data-aue-type="media"
+      data-aue-label="image"
+      [src]="creativity.image"
+      [alt]="creativity.title || ''" />
+
+  </div>
+</div>

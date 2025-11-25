@@ -1,0 +1,4 @@
+
+# Cypress files (nx-angular setup generator)
+cypress/videos/
+cypress/screenshots
